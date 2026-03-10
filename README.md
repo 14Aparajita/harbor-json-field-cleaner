@@ -1,4 +1,66 @@
-# Harbor
+# Harbor JSON Field Cleaner
+
+This project contains a Harbor evaluation task that cleans whitespace from JSON fields.
+
+## Problem
+Given a JSON file where some fields contain leading and trailing whitespace, the goal is to clean those fields while preserving the JSON structure.
+
+Example input:
+
+{
+  "name": "  John Doe  ",
+  "age": 30,
+  "city": "  New York  "
+}
+
+Expected output:
+
+{
+  "name": "John Doe",
+  "age": 30,
+  "city": "New York"
+}
+
+## Solution
+
+The task uses:
+
+- **Docker (Alpine Linux)** for the execution environment
+- **jq** for JSON processing
+- **Shell scripting** for implementation
+- **Automated test script** returning the Harbor reward format
+
+## Project Structure
+
+harbor_tasks/json_field_cleaner
+
+- environment  
+  - Dockerfile  
+  - input.json  
+
+- solution  
+  - solve.sh  
+
+- tests  
+  - test.sh  
+
+- task.toml  
+
+## Verification
+
+The test script validates the cleaned JSON and returns:
+
+{"reward": 1.0}
+
+when the output matches the expected result.
+
+## Technologies
+
+- Docker
+- Bash
+- jq
+- JSON processing
+- Harbor evaluation framework# Harbor
 
  [![](https://dcbadge.limes.pink/api/server/https://discord.gg/6xWPKhGDbA)](https://discord.gg/6xWPKhGDbA)
 [![Docs](https://img.shields.io/badge/Docs-000000?style=for-the-badge&logo=mdbook&color=105864)](https://harborframework.com/docs)
